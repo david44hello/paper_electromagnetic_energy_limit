@@ -1,0 +1,223 @@
+version: v0.4
+project:
+  name: >-
+    A limit on the energy that electric and magnetic fields can give to a particle in a region of given size
+  description: >-
+    All numbered results of the paper. A particle with a charge of the size q > 0 and the rest mass m >= 0 moves
+    under the Lorentz force and any drag against its motion. It has the position x, the momentum p, the velocity v
+    and the kinetic energy W, which is (gamma - 1) m c^2 for m > 0 and |p| c for m = 0. From t_0 to t_1 it stays in
+    a set of points no two of which are farther apart than 2 R (H1), at almost every time the magnetic field at its
+    place is at most B > 0 and the electric field at most E > 0 in size (H2), and x and p are absolutely continuous
+    and obey the equation of motion at almost every time (H3). Theorems 2.2 and 2.8 and Corollaries 2.3 and 2.6 ask
+    for nothing else from the fields. Put beta = E/(c B). The constant K(beta) = 2 beta/sin psi_T comes from one
+    ordinary differential equation for a weight y. (slope_of_angle, lemma_2_1) Lemma 2.1: for every beta > 0 there
+    is exactly one weight, it reaches 1/beta for the first time at an angle psi_T between pi/2 and pi, and it is
+    strictly increasing. (theorem_2_2) Theorem 2.2: W(t_1) <= W(t_0) + K(beta) q c B R, and W(t_1) <= K(beta) q c B
+    R if p = 0 at some time from t_0 to t_1. (remark_e_weight, remark_e, remark_e_from_start, remark_e_smaller)
+    Remark (e): for m > 0 the same holds with a smaller constant, which depends on an upper bound of gamma.
+    (corollary_2_3) Corollary 2.3: W(t_1) <= K(beta) q c B R if the path is longer than 6 R. (corollary_2_6)
+    Corollary 2.6: the same if W(t_0) is small, with three explicit conditions. (theorem_2_4) Theorem 2.4: in a ball
+    of radius R, for every epsilon between 0 and 1 and every size p_0 of the momentum at the start between 0 and q B
+    R, there are a uniform constant magnetic field of size B and a smooth electric field, uniform in space and of
+    size at most E, that obey Maxwell's equations without charge, in which a particle without drag stays in the ball
+    and reaches at least the momentum (1 - epsilon) K(beta) q B R, so at least the energy (1 - epsilon) K(beta) q c
+    B R - m c^2. So the constant cannot be lowered in the limit of small rest energy. (proposition_2_5) Proposition
+    2.5: K(beta) does not fall and K(beta)/beta does not rise when beta grows, 1 + 2 beta <= K(beta) <= 1.057 (1 + 2
+    beta) for every beta > 0, and K(beta) <= 1.012 (1 + 2 beta) for beta <= 1. (theorem_2_7, theorem_2_7_reached)
+    Theorem 2.7: on a convex region an electric field that is steady, continuous, at most E in size and without curl
+    gives at most q E |x(t_1) - x(t_0)| <= 2 q E R. If the region contains two points at the distance 2 R, a uniform
+    field reaches 2 q E R, from rest, without magnetic field and drag. (theorem_2_8, theorem_2_8_spiral,
+    theorem_2_8_diameter) Theorem 2.8: W(t_1) - W(t_0) <= q E c (t_1 - t_0), and for m = 0 and no drag this is
+    reached in a ball of radius R, from positive energies at the start, until the energy is sqrt(1 + beta^2) q c B
+    R, and with another field until the gain is 2 q E R. (corollary_2_9, corollary_2_9_reached) Corollary 2.9: the
+    limit for the total energy that an observer finds for whom the region moves with a velocity V, |V| < c, and that
+    it cannot be lowered in the limit of small rest energy and small energy at the start.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, physics.plasm-ph, astro-ph.HE]
+  msc2020: [78A35, 85A04, 82D10, 53A04]
+sources:
+- title: "An Exact Law Caps the Energy That Electric and Magnetic Fields Can Give a Particle, from Lab to Cosmos"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25610941
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25610941
+  relationship: formalizes
+  note: >-
+    Preprint, version 1 (10.5281/zenodo.25610942). 10.5281/zenodo.25610941 is the concept DOI for all versions. The
+    numbers of the compared statements are those of version 1.
+- title: "The origin of ultra-high-energy cosmic rays"
+  authors: [A. M. Hillas]
+  id: 10.1146/annurev.aa.22.090184.002233
+  type: paper
+  location: https://doi.org/10.1146/annurev.aa.22.090184.002233
+  relationship: background
+  note: >-
+    Annu. Rev. Astron. Astrophys. 22, 425 (1984). The estimate of the largest energy from the size and the fields of
+    a source. No proof here uses it.
+- title: "Curves of finite total curvature"
+  authors: [John M. Sullivan]
+  id: 10.1007/978-3-7643-8621-4_7
+  type: paper
+  location: https://doi.org/10.1007/978-3-7643-8621-4_7
+  relationship: background
+  note: >-
+    In Discrete Differential Geometry, Birkhäuser, Basel 2008, p. 137. Schur's comparison theorem for curves, the
+    idea of step 5 in the proof of Theorem 2.2. The proof here is complete without it.
+- title: "Tau Ceti"
+  authors: [The Tau Ceti contributors]
+  type: other
+  location: https://github.com/TauCetiProject/TauCeti
+  relationship: other
+  note: >-
+    Lean library, Apache License 2.0. Six theorems on absolutely continuous functions in
+    HillasLimit/Proofs/Calculus.lean are taken from it, some of them shortened.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    A limit on the energy that electric and magnetic fields can give to a particle in a region of given size
+  abstract: >-
+    Machine-checked proofs of all numbered results of the source paper: Lemma 2.1, Theorems 2.2, 2.4, 2.7 and 2.8,
+    Proposition 2.5 and Corollaries 2.3, 2.6 and 2.9, and of the limit in Remark (e). In a region of diameter 2 R
+    let the magnetic field be at most B > 0 and the electric field at most E > 0 in size, with any dependence on
+    space and time. A particle with a charge of the size q > 0, with or without rest mass and with any drag against
+    its motion, gains there at most the energy K(beta) q c B R with beta = E/(c B). The constant K(beta) comes from
+    one ordinary differential equation and lies between 1 + 2 beta and 1.057 (1 + 2 beta), for beta <= 1 at most at
+    1.012 (1 + 2 beta). The kinetic energy itself has this limit after a path longer than 6 R. Fields that obey
+    Maxwell's equations bring the momentum of a particle without drag as close to K(beta) q B R as we like, so in
+    the limit of small rest energy the constant cannot be lowered. There are also limits for steady electric fields
+    without curl on a convex region, for a given time, and for a moving region.
+status:
+  scope: >-
+    The 18 compared theorems state all numbered results of the paper, equation (2.2), and from Remark (e) after
+    Theorem 2.2 the weight, the limit and the comparison of the constants. No result of others is assumed, and no
+    step of the paper is a hypothesis. The two upper bounds 1.012 and 1.057 are proved inside Lean, with other test
+    functions than in Appendix A of the paper. Not formalized are: that S is concave, which Lean does not need;
+    remarks (a) to (d) after Theorem 2.2 and the numerical example in Remark (e); the bounds by hand 1.201 and 1.323
+    in step 7 of the proof of Proposition 2.5, and the computation of Appendix A, which Lean does not need either;
+    the remarks after Theorem 2.4 and Proposition 2.5 on a plasma with E = c B, on the energy of the simple field
+    with a rest mass, and on the case B = 0 with the number 2.1133; the remark in Theorem 2.7 that Faraday's law
+    gives a field without curl if both fields are steady, and the remarks after that theorem; the formula of the
+    spiral in the proof of Theorem 2.8, which is not part of the compared statement; the remark in the proof of
+    Theorem 2.8 on a bound that changes with time; and the data, estimates, simulations and discussion of Sections
+    1, 3 and 4. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Space has three real coordinates, the vector product is Mathlib's crossProduct. A particle without rest mass has
+    the speed c also where p = 0, its direction is then not determined, and at rest means p = 0. The function S is a
+    closed formula that is continued by constants, slope_of_angle connects it with the paper. The angle psi_T is the
+    infimum of a set that has exactly one element by lemma_2_1 and remark_e_weight. (H1) and (H2) are stated for the
+    path of the particle. Theorem 2.4 is stated with the smooth electric field, and it also says that all motions
+    without drag from this start have the same position and momentum on the whole time interval. No curl in Theorem
+    2.7 means that the integral along every closed, absolutely continuous curve in the region is zero. In Theorem
+    2.8 the energy at the start may have every positive value up to the one that is reached. The energy for a moving
+    observer is defined by the Lorentz transformation. Several proofs take another route than the printed ones,
+    WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HillasLimit
+  statements:
+  - source: "Equation (2.2), Section 2.2. For beta > 0 and 0 <= a <= pi/2."
+    lean: HillasLimit.slope_of_angle
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2.1, Section 2.2. For every beta > 0."
+    lean: HillasLimit.lemma_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark (e) after Theorem 2.2, Section 2.3, the solution with S/theta in place of S. For every theta > 0 and beta > 0."
+    lean: HillasLimit.remark_e_weight
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.2, Section 2.3. Under (H1) to (H3), for every rest mass m >= 0 and any drag. At rest means p = 0."
+    lean: HillasLimit.theorem_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark (e) after Theorem 2.2, Section 2.3. For m > 0 and gamma <= gamma_1 on the way."
+    lean: HillasLimit.remark_e
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark (e) after Theorem 2.2, Section 2.3, last part. For m > 0 and gamma_1 = 1 + (W(t_0) + K q c B R)/(m c^2)."
+    lean: HillasLimit.remark_e_from_start
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark (e) after Theorem 2.2, Section 2.3, K_theta < K. For 0 < theta < 1 and beta > 0."
+    lean: HillasLimit.remark_e_smaller
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 2.3, Section 2.3. Under (H1) to (H3). The length of the path is the integral of the speed."
+    lean: HillasLimit.corollary_2_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.4, Section 2.4, with the smooth electric field. For 0 < epsilon < 1 and 0 < p_0 < q B R. The plasma flow for E < c B. Also: the position and the momentum on [0, T] are the same for all motions without drag from this start."
+    lean: HillasLimit.theorem_2_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2.5, Section 2.5, all parts. For every beta > 0."
+    lean: HillasLimit.proposition_2_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 2.6, Section 2.5, with its three conditions. Under (H1) to (H3), the second and the third condition for E <= c B."
+    lean: HillasLimit.corollary_2_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.7, Section 2.6, equation (2.16). Under (H1) to (H3), for a convex region and an electric field that is steady, continuous and bounded by E on it, with integral zero along every closed curve in the region."
+    lean: HillasLimit.theorem_2_7
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.7, Section 2.6, last sentence. For R > 0, without magnetic field and drag."
+    lean: HillasLimit.theorem_2_7_reached
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.8, Section 2.6, first sentence. Under (H2) and (H3), for t_1 >= t_0."
+    lean: HillasLimit.theorem_2_8
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.8, Section 2.6, that the limit is reached until the energy is sqrt(1 + beta^2) q c B R. For m = 0, no drag, R > 0 and every positive energy at the start up to sqrt(1 + beta^2) q c B R."
+    lean: HillasLimit.theorem_2_8_spiral
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.8, Section 2.6, that the limit is reached until the gain is 2 q E R. For m = 0, no magnetic field and no drag, R > 0 and every positive energy at the start."
+    lean: HillasLimit.theorem_2_8_diameter
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 2.9, Section 2.6, equation (2.17). Under (H1) to (H3) in the frame of the region, for |V| < c. The energy for the observer is defined by the Lorentz transformation."
+    lean: HillasLimit.corollary_2_9
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 2.9, Section 2.6, second part. For 0 < epsilon < 1, |V| < c, R > 0 and no drag."
+    lean: HillasLimit.corollary_2_9_reached
+    module: RegistryChallenge
+    status: proved

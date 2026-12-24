@@ -1,0 +1,561 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={An Exact Law Caps the Energy That Electric and Magnetic Fields Can Give a Particle, from Lab to Cosmos},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\belowcaptionskip}{6pt}
+
+\title[An exact limit on the energy of a particle in electric and magnetic fields]{An Exact Law Caps the Energy That Electric and Magnetic Fields Can Give a Particle, from Lab to Cosmos}
+\author{Dave Goel}
+\subjclass[2020]{Primary 78A35; Secondary 85A04, 82D10, 53A04}
+\keywords{particle acceleration, Hillas limit, maximum energy, cosmic rays, electromagnetic fields, Lorentz force, plasma, particle accelerators, sharp inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25610942}{December 24, 2026, 19:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RDLLV.HDLPQ}{mathpreprints.org/RDLLV.HDLPQ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Particles from space reach energies more than ten million times higher than protons in our largest machine, and their sources are not known. For forty years candidates have been judged by an estimate of Hillas: the orbit of the particle must fit into the source. We know of no proof, and the two forms in use differ by a factor of about 100 for young supernova remnants. We find the exact law. In a region of any shape and of diameter $2R$ let the magnetic field be at most $B>0$ and the electric field at most $E>0$, with any dependence on space and time. A particle whose charge has the size $q$ can gain there at most the energy $qR\,(cB+2E)$, times a factor that follows from one ordinary differential equation and lies between 1 and 1.012 if $E\le cB$, and between 1 and 1.057 always. The same limit holds for the kinetic energy itself of a particle that has flown farther than $6R$ in the region without leaving it. The law covers every mechanism that acts through these fields, such as shocks, turbulence and reconnection, every rest mass, and any drag against the motion. In the limit of small rest energy no smaller limit holds for all regions of this size: fields that obey Maxwell's equations come as close as we like, and for $E\le cB$ so do prescribed flows of an ideally conducting plasma. The synchrotron and the linear accelerator are its two ends. Steady smooth fields that obey Faraday's law in a whole convex region can give at most $2qER$, or $2qVBR$ in an ideal plasma of speed $V$. Fields that change with time can give particles of small rest energy almost the full $qcBR$, however slow the plasma, given enough time. By our estimates four large machines reach at most 40 to 79 percent of the limit. In 18 plasmas, from laser experiments to a radio galaxy, the known energies of protons and electrons accelerated there stay below our estimates of it, while some exceed $qVBR$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/RDLLV.HDLPQ}{mathpreprints.org/RDLLV.HDLPQ} and \href{https://github.com/david44hello/paper_electromagnetic_energy_limit/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 19:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25610942}{doi:10.5281/zenodo.25610942} (latest \href{https://doi.org/10.5281/zenodo.25610941}{25610941}) \textperiodcentered{} \href{https://github.com/david44hello/paper_electromagnetic_energy_limit/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Particles from space reach energies above $10^{20}$~eV \cite{Bird1995,TA2023}. The bending magnets of the Large Hadron Collider have a field of 8.33~T \cite{EvansBryant2008}. A closed ring of such magnets for protons of $2.4\times10^{20}$~eV would need a radius of about two thirds of the distance from the Earth to the Sun. Which objects in the universe can do this? For forty years the usual first test of a candidate has been an estimate of Hillas \cite{Hillas1984}. A magnetic field $B$ bends the path of a particle of charge $q$ and energy $W$ to a radius $W/(qcB)$, if its speed is close to that of light. The particle gains energy only as long as it stays in the source, so $W$ cannot be much larger than $qcBR$ for a source of radius $R$. This condition, drawn in the plane of $R$ and $B$, sorts the possible sources \cite{PtitsynaTroitsky2010,KoteraOlinto2011}.
+
+The estimate is not a theorem, and two forms of it are in use. In the second form the energy is at most $\beta qcBR$, where $\beta c$ is the speed of the shocks or of the plasma in the source. For a supernova remnant, with $\beta$ near 0.01, the two forms differ by a factor of about one hundred. A recent survey of plasmas from the laboratory to radio galaxies calls the first form the hard limit and the second one the Hillas limit \cite{Oka2025}. Factors of order one are left out on purpose \cite{Aharonian2002}, and it has been said that the estimate can mislead \cite{Medvedev2003}. The question behind it is a clear one. If we know only the size of a region and the largest electric and magnetic fields in it, what is the highest energy that they can give to a particle? We find a limit for every particle, and it is exact for particles of small rest energy.
+
+\medskip
+\noindent\textbf{The law.} Let $2R$ be the largest distance between two points of the region. Let the magnetic field have at most the size $B>0$ and the electric field at most the size $E>0$, wherever the particle passes, and write $\beta=E/(cB)$. Let $q$ be the size of the charge of the particle, whatever its sign, $W$ its kinetic energy, and $W_0$ the kinetic energy at some earlier time. If the particle has stayed in the region in between, then
+\begin{equation}
+  W\;\le\;W_0+K(\beta)\,qcBR .
+  \label{eq:headline}
+\end{equation}
+The function $K$ is defined in Section~\ref{sec:theory} by one ordinary differential equation. Table~\ref{tab:K} and Figure~\ref{fig:law} show it. The term $W_0$ can be left out if the path of the particle in the region is longer than $6R$ (Corollary~\ref{cor:hold}). It can also be left out if the particle starts with little energy. For $E\le cB$ it is enough that $W_0$ is at most a fifth of $qcBR$ (Corollary~\ref{cor:start}). So $K\,qcBR$ limits both what a region can add and what it can hold, as in the original argument of Hillas. The function satisfies
+\begin{equation}
+  1+2\beta\;\le\;K(\beta)\;\le\;1.057\,(1+2\beta),\qquad K(\beta)\le1.012\,(1+2\beta)\ \text{ for }\beta\le1,
+  \label{eq:simple}
+\end{equation}
+so that the limit is $qR\,(cB+2E)$ in simple form (Proposition~\ref{prop:simple}). The two factors, 1.057 and 1.012, are the only places in the proofs where a certified computation is used. A simple equation, \eqref{eq:hand}, solved for $\beta\to\infty$ and $\beta=1$, gives 1.323 and 1.201 instead. The fields may depend on space and time in any way. The particle may have any rest mass, and a force against its motion may act on it, such as friction or the drag by radiation. As one constant for all rest masses, $K$ cannot be lowered. For every $\beta$ there are fields within these bounds, and solutions of Maxwell's equations among them, that bring a particle from any small positive momentum as close to the momentum $K\,qBR$ as we like (Theorem~\ref{thm:reached}). If its rest energy is small compared with $qcBR$, its energy is then close to $K\,qcBR$. This happens in a ball of radius $R$. So $K$ is the best constant that holds for all regions of the same size $2R$. For a region of another given shape, such as a thin tube, a smaller one may hold.
+
+\begin{table}[ht]
+\centering\small
+\caption{The constant $K$ of the law, and its ratio to $1+2\beta$. Printed values are rounded.}
+\label{tab:K}
+\begin{tabular}{lccccccccc}
+\toprule
+$\beta=E/(cB)$ & 0.01 & 0.03 & 0.1 & 0.3 & 0.5 & 1 & 3 & 10 & 100\\
+\midrule
+$K$ & 1.0200 & 1.0600 & 1.2002 & 1.6026 & 2.0083 & 3.0335 & 7.2020 & 21.948 & 212.12\\
+$K/(1+2\beta)$ & 1.0000 & 1.0000 & 1.0001 & 1.0016 & 1.0042 & 1.0112 & 1.0289 & 1.0452 & 1.0553\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_law.pdf}
+\caption{Left: the exact law (solid) with $1+2\beta$, which can hardly be told from it, and two estimates, $\beta qcBR$ \cite{Hillas1984} and $qR\max(E,cB)$ \cite{Aharonian2002}. Middle and right: the last part of the best path in a ball, for $\beta=0.1$ and $\beta=1$. The magnetic field is uniform. For a positive charge it points into the page, and the arrows show the direction of the electric field at the particle. For a negative charge both fields are reversed. The path touches the wall at the left end of a diameter and leaves the ball at the right end. The energies are in units of $qcBR$.}
+\label{fig:law}
+\end{figure}
+
+\medskip
+\noindent\textbf{Why it is true.} One might think that a particle that is trapped by the magnetic field could gain energy without end. But a particle of energy $W$ can turn at most at the rate $q(cB+E)/W$ per length of its path. If $W$ is large, the path is nearly straight for a long way and soon leaves the region. So a particle that has been inside for a long way and has a high energy $W$ now must have had less energy before. The electric field can help in two ways. Along the path it raises the energy. Across the path it helps the magnetic field to bend. It cannot do both fully at the same time, and the best compromise changes along the path. The proof looks back from the end. It gives each part of the path a weight that depends only on the angle by which the particle still has to turn. With the right weight one inequality at each point, and one integration, give \eqref{eq:headline}. That the result is so close to $qR\,(cB+2E)$ has a simple reason. A magnetic field can hold a particle of small rest energy and of energy $qcBR$ on a circle that just fits into a ball of radius $R$. From there a steady electric field that points to the far end of a diameter brings it across and adds $2qER$. No field can do better by more than 5.7 percent. The idea that a long curve cannot stay in a region that is small compared with its radius of curvature goes back to Schur's comparison theorem for curves \cite{Sullivan2008}.
+
+\medskip
+\noindent\textbf{What follows.}
+\begin{enumerate}[label=(\alph*),nosep,beginpenalty=10000]
+\item \emph{The two ends.} If $E$ is much smaller than $cB$, but not zero, the limit is close to $qcBR$, the energy of a synchrotron for fast particles whose ring fills the region. For $E\gg cB$ it is about $2.113\,qER$, which is 5.7 percent more than the energy $2qER$ of a linear accelerator that uses the whole diameter. These 5.7 percent come from an electric field that turns together with the particle. In between, the two contributions nearly add.
+\item \emph{Where the speed enters.} In an ideally conducting plasma that moves at speeds up to $V$ the electric field is at most $VB$. Now let the fields be steady and smooth and obey Faraday's law in the whole region, let the region be convex, and let $E$ and $B$ be the largest fields in all of it, not only on the path. Then the gain is at most the potential difference, $2qER\le2(V/c)\,qcBR$ (Theorem~\ref{thm:steady}). This is the second form of the estimate, with a factor of 2. If the fields change with time, the factor $V/c$ is lost: the limit is $qcBR\,(1+2V/c)$ up to 1.2 percent, also for slow flows, and particles that have a small rest energy and start with little energy can come close to it. No complicated flow is needed. It is enough that a uniformly magnetized plasma moves as a whole with a speed of at most $V$, and changes the size and the direction of its velocity in step with the particle. That a particle would have to fly along the electric field for the time $R/V$ to reach $qcBR$ has been said before, with the remark that this is difficult to arrange in a turbulent plasma \cite{Bell2025}. In the flight computed in Section~\ref{sec:particles} a plasma that moves with at most $0.03\,c$ gives a particle 17 times the energy $2qER$. So a source cannot be excluded by the second form alone, unless something is known about how its fields change, about the mechanism or about the time available. For particles that are scattered back and forth at a shock, for example, a limit with the factor $V/c$ follows from the time that this takes \cite{LagageCesarsky1983}. That argument assumes the mechanism, and our law does not replace it.
+\item \emph{Time.} The speed enters again through the time. After a time $t$ the gain is at most $qEct$. For vanishing rest energy there are fields that reach this limit, at least up to the energy $qcBR$ (Theorem~\ref{thm:time}). A source with $E\le VB$ therefore needs at least the time $R/V$ to add the energy $qcBR$. This is the time in which the plasma crosses the radius of the source.
+\item \emph{Numbers.} In the units of astronomy
+\begin{equation}
+  W-W_0\;\le\;0.926\ \mathrm{EeV}\;\times Z\,\frac{B}{1\,\mu\mathrm G}\,\frac{R}{1\,\mathrm{kpc}}\;K(\beta)
+  \label{eq:numbers}
+\end{equation}
+for a nucleus of charge $Z$, where $1\,\mathrm{EeV}=10^{18}$~eV, $1\,\mu\mathrm G=10^{-10}$~T, and $K\le3.04$ for $E\le cB$ (both numbers are rounded up). For a proton of $10^{20}$~eV that starts with at most 5 percent of this energy the product $BR$ must be at least $35\ \mu\mathrm{G\,kpc}$ in any source at rest with $E\le cB$, by whatever mechanism its fields act. A source that moves towards us needs less (Corollary~\ref{cor:moving}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{What is old and what is new.} The estimates $qcBR$ and $\beta qcBR$ are those of Hillas \cite{Hillas1984}. Closest to our question is a paper of Aharonian and others \cite{Aharonian2002}. It takes the smallest losses by radiation into account and generalizes the first form to $W<qR\max(E,cB)$, for fields that vary slowly, without numerical factors. For $E=cB$ the exact constant is about 3.03. That the energy of a particle in the field of a rotating magnetized body is limited by a potential difference has long been used \cite{Lovelace1976,BlandfordZnajek1977}. For shocks the time that is needed gives a limit that contains $\beta$ \cite{Bell2025,LagageCesarsky1983,Bell2013}. We have found no proof of a limit for general fields, no exact constant, and no fields that reach it.
+
+
+\section{The law and its proof}\label{sec:theory}
+
+\subsection{Setting}\label{sec:setting}
+
+A particle of charge $q>0$ and rest mass $m\ge0$ has the position $\mathbf x(t)$, the velocity $\mathbf v$ and the momentum $\mathbf p$, with $v=|\mathbf v|$ and $p=|\mathbf p|$. (If the charge is negative, reverse both fields and let $q$ be its size.) It moves according to
+\begin{equation}
+  \frac{\mathrm d\mathbf p}{\mathrm dt}=q\bigl(\mathbf E(\mathbf x,t)+\mathbf v\times\mathbf B(\mathbf x,t)\bigr)-\lambda\mathbf v,\qquad \lambda(t)\ge0 .
+  \label{eq:motion}
+\end{equation}
+The last term stands for any force against the motion, such as friction or the drag that comes with the emission of radiation. If the reaction of radiation also has a part that is not along $-\mathbf v$, and a bound for its size is known, remark (d) after Theorem~\ref{thm:main} covers this part. For $m>0$ we have $\mathbf p=\gamma m\mathbf v$ with $\gamma=(1-v^2/c^2)^{-1/2}$, and the kinetic energy is $W=(\gamma-1)mc^2$. The case $m=0$ stands for a particle whose rest energy can be neglected. Then $W=pc$, $v=c$, and $\mathbf v=c\,\mathbf p/p$ where $\mathbf p\ne0$.
+
+\begin{enumerate}[label=(H\arabic*),nosep]
+\item\label{H1} During the time from $t_0$ to $t_1\ge t_0$ the particle stays in a set of points no two of which are farther apart than $2R$.
+\item\label{H2} At almost every time the fields at the place of the particle obey $|\mathbf B|\le B$ and $|\mathbf E|\le E$, with constants $B>0$, $E>0$.
+\item\label{H3} $\mathbf x(t)$ and $\mathbf p(t)$ are absolutely continuous, and $\dot{\mathbf x}=\mathbf v$ and \eqref{eq:motion} hold at almost every time.
+\end{enumerate}
+Nothing else is assumed. The set may have any shape. The fields may jump, and Maxwell's equations are not used. All quantities belong to one inertial frame, and any one may be chosen. $\mathbf B$ and $\mathbf E$ are the whole fields that act on the particle, whatever their sources. Collisions with single particles are left out. We write $\beta=E/(cB)$, which may be any positive number. (Without electric field $W$ cannot grow, and the case $B=0$ follows at the end of Section~\ref{sec:simpleform}.)
+
+\subsection{The constant}\label{sec:constant}
+
+For $0\le a\le\pi/2$ put
+\begin{equation}
+  y=\frac{\cos a}{\beta+\sin a},\qquad S=\frac{\sin a}{\beta+\sin a}.
+  \label{eq:yS}
+\end{equation}
+As $a$ grows from $0$ to $\pi/2$, $y$ falls from $1/\beta$ to $0$. So $a$ and $S$ are functions of $y$ on $[0,1/\beta]$. From \eqref{eq:yS},
+\begin{equation}
+  \frac{\mathrm dS}{\mathrm dy}=-\frac{\beta\cos a}{1+\beta\sin a},
+  \label{eq:slope}
+\end{equation}
+so $S$ falls from $1/(1+\beta)$ at $y=0$ to $0$ at $y=1/\beta$. Its slope is at most $\beta$ in size, and it falls when $y$ grows, so $S$ is a concave function of $y$.
+
+\begin{lemma}\label{lem:weight}
+For every $\beta>0$ there is exactly one bounded continuous function $y$ on an interval $(0,\psi_T]$ with
+\begin{equation}
+  \frac{\mathrm d}{\mathrm d\psi}\,(y\sin\psi)=S(y)\sin\psi,\qquad y\to0\ \text{ for }\ \psi\to0,
+  \label{eq:ode}
+\end{equation}
+that reaches the value $1/\beta$ for the first time at $\psi_T$. Here $\pi/2<\psi_T<\pi$, and $y$ is strictly increasing.
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=\arabic*.,nosep]
+\item Put $S=0$ for $y>1/\beta$ and $S=1/(1+\beta)$ for $y<0$. Then \eqref{eq:ode} means $y(\psi)=\frac1{\sin\psi}\int_0^\psi S(y(t))\sin t\,\mathrm dt$. If two functions differ by at most $d$ on $[0,\psi]$, the right sides differ by at most $\beta d\,(1-\cos\psi)/\sin\psi=\beta d\tan(\psi/2)$. So there is exactly one solution near $\psi=0$. It continues uniquely up to $\pi$, because $S$ is bounded and has a bounded slope.
+\item Since $S\le1/(1+\beta)$, we have $y\le\tan(\psi/2)/(1+\beta)$. For $\psi\le\pi/2$ this is less than $1/\beta$.
+\item $y\sin\psi$ is positive and does not fall, while $\sin\psi\to0$ for $\psi\to\pi$. So $y$ grows without limit there, and it reaches $1/\beta$ at a first point $\psi_T$ between $\pi/2$ and $\pi$.
+\item By \eqref{eq:ode}, $y'=S(y)-y\cot\psi$. For $\psi\to0$ the formula in step 1 gives $y/\psi\to1/(2+2\beta)$, so $y'\to1/(1+\beta)-1/(2+2\beta)>0$, and $y$ grows at first. Where $y'=0$, the derivative of the equation for $y'$ gives $y''=y/\sin^2\psi>0$. At a first zero of $y'$ after a stretch with $y'>0$ we would have $y''\le0$. So there is none, and $y'>0$ up to $\psi_T$.\qedhere
+\end{enumerate}
+\end{proof}
+
+From now on $a(\psi)$ is the angle that belongs to $y(\psi)$. It falls from $\pi/2$ at $\psi=0$ to $0$ at $\psi=\psi_T$. The constant of the law and the weight of the proof are
+\begin{equation}
+  K(\beta)=\frac{2\beta}{\sin\psi_T},\qquad
+  G(\psi)=y\sin\psi=\frac{\sin\psi\cos a}{\beta+\sin a}.
+  \label{eq:K}
+\end{equation}
+So $G(0)=0$, $G'=S\sin\psi\ge0$ and $G(\psi_T)=\sin\psi_T/\beta=2/K$.
+
+\subsection{The limit}\label{sec:limit}
+
+\begin{theorem}[The limit]\label{thm:main}
+Under \ref{H1} to \ref{H3},
+\begin{equation}
+  W(t_1)\;\le\;W(t_0)+K(\beta)\,qcBR .
+  \label{eq:main}
+\end{equation}
+If the particle was at rest at some time between $t_0$ and $t_1$, then $W(t_1)\le K(\beta)\,qcBR$.
+\end{theorem}
+
+\begin{proof}
+First let $\mathbf p\ne0$ during the whole time. Let $l$ be the length of the path since $t_0$, $L$ its final value, and $\mathbf n=\mathbf p/p$ the direction of flight. The path turns by the angle $k=|\mathrm d\mathbf n/\mathrm dl|$ per length. Let $E_\parallel=\mathbf n\cdot\mathbf E$, and let $E_\perp\ge0$ be the size of the part of $\mathbf E$ across $\mathbf n$, so $E_\parallel^2+E_\perp^2\le E^2$.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Along the path.} Force times path gives $\mathrm dW/\mathrm dl=qE_\parallel-\lambda v\le qE_\parallel$.
+\item \emph{Across the path.} The part of \eqref{eq:motion} across $\mathbf n$ gives $pvk\le q(E_\perp+vB)\le q(E_\perp+cB)$. Also $W\le pv$: for $m>0$, $pv=\gamma mv^2=W(\gamma+1)/\gamma$, and for $m=0$ the two are equal. Hence $Wk\le q(E_\perp+cB)$.
+\item \emph{Both together.} Let $0\le a\le\pi/2$. Multiply step 1 by $\cos a$ and step 2 by $\sin a$ and add. Because $E_\parallel\cos a+E_\perp\sin a\le E=\beta cB$,
+\begin{equation}
+  \frac{\mathrm dW}{\mathrm dl}\cos a+Wk\sin a\;\le\;qcB\,(\beta+\sin a).
+  \label{eq:key}
+\end{equation}
+\item \emph{Looking back from the end.} Let $\psi(l)=\psi_T-\int_l^Lk\,\mathrm dl'$. So $\psi=\psi_T$ at the end, and $\mathrm d\psi=k\,\mathrm dl$. As long as $\psi\ge0$, use \eqref{eq:key} with $a=a(\psi(l))$ and multiply by $\sin\psi/(\beta+\sin a)\ge0$. By \eqref{eq:yS} and \eqref{eq:K} the left side becomes $G\,\mathrm dW/\mathrm dl+WS\sin\psi\,\mathrm d\psi/\mathrm dl=\mathrm d(GW)/\mathrm dl$. So
+\begin{equation}
+  qcB\sin\psi\;\ge\;\frac{\mathrm d}{\mathrm dl}\bigl(G(\psi)\,W\bigr).
+  \label{eq:weighted}
+\end{equation}
+\item \emph{A chord of the path.} Let $l_1$ be the last point with $\psi=0$, or $l_1=0$ if there is none. We claim that
+\begin{equation}
+  2R\;\ge\;|\mathbf x(L)-\mathbf x(l_1)|\;\ge\;\int_{l_1}^L\sin\psi\,\mathrm dl .
+  \label{eq:chord}
+\end{equation}
+The first part is \ref{H1}. For the second part, suppose first that $\psi(l_1)\le\pi/2$. Let $\mathbf e$ be the direction of flight at a point with $\psi=\pi/2$. The angle between two directions of flight is at most the total turning between them. So the angle between $\mathbf n(l)$ and $\mathbf e$ is at most $|\psi(l)-\pi/2|\le\pi/2$, and $\mathbf n\cdot\mathbf e\ge\cos(\psi-\pi/2)=\sin\psi$. If $\psi(l_1)>\pi/2$, let $\mathbf e=\mathbf n(l_1)$. Then the angle is at most $\psi(l)-\psi(l_1)\le\psi(l)-\pi/2$, and again $\mathbf n\cdot\mathbf e\ge\sin\psi$. In both cases the chord is at least $\int\mathbf n\cdot\mathbf e\,\mathrm dl\ge\int\sin\psi\,\mathrm dl$.
+\item \emph{End.} Integrate \eqref{eq:weighted} from $l_1$ to $L$ and use \eqref{eq:chord} and $G(\psi_T)=2/K$:
+\begin{equation*}
+  2R\,qcB\;\ge\;\frac2K\,W(L)-G(\psi(l_1))\,W(l_1).
+\end{equation*}
+If $\psi(l_1)=0$, the last term is zero and $W(L)\le K\,qcBR$. If not, then $l_1=0$, and $G(\psi(0))\le G(\psi_T)=2/K$ gives \eqref{eq:main}.
+\item \emph{Particles that stop.} Suppose $\mathbf p=0$ at some time, and let $t'$ be the last such time. If $t'=t_1$, there is nothing to prove. If not, steps 1 to 6 hold from $t'+\tau$ to $t_1$ for every small $\tau>0$ and give $W(t_1)\le W(t'+\tau)+K\,qcBR$. For $\tau\to0$ the first term on the right goes to zero.\qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent\textbf{Remarks.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Between $t'+\tau$ and $t_1$ the momentum has a positive smallest value, so $\mathbf n$ is absolutely continuous and all integrals make sense. The direction at a moment of rest is never used. So it does not matter that for $m=0$ the velocity has no direction while $\mathbf p=0$.
+\item Step 5 is the idea of Schur's comparison theorem for curves \cite{Sullivan2008}: among curves with a given limit on their curvature, a plane convex arc brings its ends closest together. The proof above is complete without it.
+\item If the charge changes on the way, let $q$ be its largest size. The region must contain all places that the particle visits between $t_0$ and $t_1$. If it leaves a region and comes back, count from its return, with the energy that it has then.
+\item A force $\mathbf f$ of another kind with $|\mathbf f|\le f$ is covered if $E$ is replaced by $E+f/q$.
+\item With a rest mass the constant can be made smaller. Let $m>0$, let $\gamma_1$ be an upper bound of $\gamma$ on the way, and $\theta=\gamma_1/(\gamma_1+1)<1$. In step 2, $W=pv\,\gamma/(\gamma+1)\le\theta\,pv$, so $Wk\le\theta\,q(E_\perp+cB)$. Put $S/\theta$ in place of $S$ in \eqref{eq:ode}. The solution $y$ still reaches $1/\beta$ only beyond $\pi/2$: where $y=1/\beta$ and $\psi<\pi/2$, we have $y'=-y\cot\psi<0$, and the only solution with $y=1/\beta$ at $\psi=\pi/2$ is $1/(\beta\sin\psi)$, which is larger than $1/\beta$ before. All other steps stay the same. So \eqref{eq:main} holds with the constant $K_\theta=2\beta/\sin\psi_T$ of the new solution. It is smaller than $K$, because the new $G$ is larger. For $\beta=0.1$ and $\gamma_1=2$, for example, it is 0.85 in place of 1.20. Theorem~\ref{thm:main} itself gives a bound, $\gamma_1=1+[W(t_0)+K\,qcBR]/(mc^2)$. So for a given $m>0$ and a given energy at the start, \eqref{eq:main} is never the best limit.
+\end{enumerate}
+
+\begin{corollary}[What a region can hold]\label{cor:hold}
+Let \ref{H1} to \ref{H3} hold. If the path of the particle between $t_0$ and $t_1$ is longer than $6R$, then $W(t_1)\le K(\beta)\,qcBR$, whatever $W(t_0)$ is.
+\end{corollary}
+
+\begin{proof}
+If the particle was at rest at some time, this is part of Theorem~\ref{thm:main}. If not, suppose that the whole path turns by less than $\psi_T<\pi$. Cut it into two pieces, each of which turns by less than $\pi/2$. Let $L_i$ be the length of one piece, and $\mathbf e$ the direction of flight at the point where half of its turning is done. On this piece the angle between $\mathbf n$ and $\mathbf e$ is at most $\pi/4$, so $\mathbf n\cdot\mathbf e\ge1/\sqrt2$. So its ends are at least $L_i/\sqrt2$ apart, and $L_i\le2\sqrt2\,R$. The whole path is then at most $4\sqrt2\,R<6R$ long. So a longer path turns by at least $\psi_T$. Then $\psi=0$ is reached in step 4 of the last proof, and step 6 gives the claim.
+\end{proof}
+
+So the limit also holds for the kinetic energy itself, wherever the particle got it, once its path in the region is longer than $6R$. (The proof needs only $4\sqrt2\,R$.) A particle that just crosses the region can have any energy.
+
+\subsection{The limit cannot be lowered}\label{sec:reached}
+
+\begin{theorem}[Sharpness]\label{thm:reached}
+Let $B>0$, $E>0$, $R>0$, $m\ge0$, $0<\varepsilon<1$ and $0<p_0<qBR$. There are fields, and a place and a direction in a ball of radius $R$, with these properties:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\mathbf B$ is uniform and constant and has the size $B$. $\mathbf E$ is uniform in space, depends only on time, where it can be chosen smooth, and obeys $|\mathbf E(t)|\le E$. These fields obey Maxwell's equations without any charge, with the current density $-\varepsilon_0\,\mathrm d\mathbf E/\mathrm dt$, where $\varepsilon_0$ is the electric constant.
+\item A particle that starts there with the momentum $p_0$ stays in the ball and reaches in it at least the momentum $(1-\varepsilon)K(\beta)\,qBR$. Its kinetic energy is then at least $(1-\varepsilon)K(\beta)\,qcBR-mc^2$.
+\end{enumerate}
+If $E<cB$, these are the fields of an ideally conducting plasma with a uniform magnetic field that moves as a whole, with the velocity $\mathbf E\times\mathbf B/B^2$ of at most $E/B$.
+\end{theorem}
+
+So for $mc^2\ll qcBR$ and a small energy at the start the constant $K$ in Theorem~\ref{thm:main} cannot be lowered. These particles fly without drag ($\lambda=0$). $K$ is the best constant for all regions with a given $2R$ together, and already for a ball. For a region of another shape, such as a thin tube, the best constant may be smaller.
+
+\begin{proof}
+We use units with $q=c=B=1$ and $R=1$. First let $m=0$, so $W=p$. All motion is in a plane at right angles to $\mathbf B$, and $\mathbf B$ turns the particle to the left. $J$ denotes the rotation by a right angle to the left.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{The last part of the path.} Use $\psi\in[0,\psi_T]$ to number its points. Let the direction of flight be $\mathbf n=(\sin\psi,-\cos\psi)$, let
+\begin{equation}
+  \frac{\mathrm d\ln W}{\mathrm d\psi}=\frac{\beta\cos a}{1+\beta\sin a},\quad W(\psi_T)=K,\qquad
+  Q=\frac{W}{1+\beta\sin a},\qquad \mathbf x(\psi)=\int_0^\psi Q\,\mathbf n\,\mathrm d\psi'.
+  \label{eq:best}
+\end{equation}
+$Q$ is the radius of curvature, so $\mathrm dl=Q\,\mathrm d\psi$. Along this path $\mathrm d(W\mathbf n)/\mathrm dl=\beta\cos a\,\mathbf n+(1+\beta\sin a)J\mathbf n$. This is the force of the field $B=1$ and of the electric field
+\begin{equation}
+  \mathbf E_0=\beta\,(\cos a\,\mathbf n+\sin a\,J\mathbf n),\qquad|\mathbf E_0|=\beta .
+  \label{eq:bestE}
+\end{equation}
+\item \emph{Its shape.} For $0<\psi\le\psi_T$
+\begin{equation}
+  \mathbf x(\psi)=\frac{W\sin\psi}{\beta+\sin a}\,(\cos a,-\sin a).
+  \label{eq:shape}
+\end{equation}
+Indeed both sides vanish at $\psi=0$. The derivative of the first component, $GW$, is $Q\sin\psi$, because \eqref{eq:key} holds with equality. For the second component, \eqref{eq:slope} and $y'=S-y\cot\psi$ give
+\begin{align*}
+  \frac{\mathrm d}{\mathrm d\psi}(WS\sin\psi)=\frac{Q}{\beta+\sin a}\bigl[&\beta\sin a\cos a\sin\psi+(1+\beta\sin a)\sin a\cos\psi\\
+  &-\beta\cos a\,(\sin a\sin\psi-\cos a\cos\psi)\bigr]=Q\cos\psi .
+\end{align*}
+At $\psi_T$, where $a=0$, \eqref{eq:shape} gives $\mathbf x=(K\sin\psi_T/\beta,0)=(2,0)$.
+\item \emph{It stays in the ball} with centre $(1,0)$ and radius 1. Let $D=2x_1-x_1^2-x_2^2$, which is positive exactly inside. Then $D'=2Qe$ with $e=(1-x_1)\sin\psi+x_2\cos\psi$, and
+\begin{equation*}
+  \Bigl(\frac e{\sin\psi}\Bigr)'=-\frac{x_2+Q\sin\psi}{\sin^2\psi}=-\frac1{\sin^2\psi}\int_0^\psi Q'(s)\sin s\,\mathrm ds<0 .
+\end{equation*}
+Here we used $-x_2=\int_0^\psi Q\cos s\,\mathrm ds=Q\sin\psi-\int_0^\psi Q'\sin s\,\mathrm ds$, and $Q'>0$, because $W$ grows and $a$ falls. So $e$ changes its sign at most once, from plus to minus. Since $D=0$ at $\psi=0$ and at $\psi_T$, it does so exactly once, and $D>0$ in between.
+\item \emph{How it begins.} For $\psi\to0$, $e/\sin\psi\to1-Q(0)$. By step 3 this is positive. Hence the energy at the beginning, $W_{\mathrm b}=(1+\beta)Q(0)$, is less than $1+\beta$. The path begins on the sphere and is tangent to it.
+\item \emph{Before that: slow growth.} Write $\mathbf p=J(\mathbf x-\mathbf z)$. Then $\mathbf z$ is the centre of the circle on which the particle would move without electric field, $|\mathbf x-\mathbf z|=W$, and \eqref{eq:motion} gives $\dot{\mathbf z}=J\mathbf E$. Take $\mathbf E=\delta\mathbf n$ with a small $\delta\le\beta$. Then $\dot W=\delta$, and $\mathbf n$ turns by $\dot\theta=1/W$. Since $J\mathbf n=\mathrm d\mathbf n/\mathrm d\theta$, the centre has moved by
+\begin{equation*}
+  \delta\int J\mathbf n\,W\,\mathrm d\theta=\delta\,[W\mathbf n]-\delta\int\mathbf n\,\mathrm dW,
+\end{equation*}
+which is at most $2\delta W$ in size. So while $W$ grows from any small value to $W_1$, the particle stays within $(1+2\delta)W_1$ of the first centre.
+\item \emph{Before that: the wall.} If $W_{\mathrm b}\le1$, let $W$ grow to $W_1=W_{\mathrm b}$, with the first centre at the distance $1-W_{\mathrm b}$ from the centre of the ball. If $W_{\mathrm b}>1$, let $W$ grow to $W_1=1$, with the first centre at the centre of the ball. Then let the particle continue on its circle of radius 1 with the electric field $\beta(\cos g\,\mathbf n+\sin g\,J\mathbf n)$, where $W=1+\beta\sin g$ and $g$ grows from $0$. This keeps the curvature at $(1+\beta\sin g)/W=1$, and $W$ reaches $W_{\mathrm b}<1+\beta$ after a finite time. In both cases the particle then has the energy $W_{\mathrm b}$ and flies on a circle that touches, from inside, a sphere of radius 1 whose centre is within $2\delta$ of the centre of the ball. It flies on without electric field up to the point of contact. (For $W_{\mathrm b}>1$ it is there already.) There the last part begins. (Turn the picture of step 1 so that it fits.) So the whole path lies in a ball of radius $1+2\delta$. If $W$ at the start is already above $W_{\mathrm b}$, start on the last part instead, where $W$ has this value.
+\item \emph{The fields.} Let $\mathbf E_0(t)$ be the electric field that the particle needs on this path at the time $t$, so $|\mathbf E_0|\le\beta$. Take $\mathbf E(\mathbf x,t)=\mathbf E_0(t)$ at every place. This field has no curl and no divergence. So Faraday's law holds with a uniform and constant $\mathbf B$, there is no charge, and the current is the one in (i). Where $\mathbf E_0$ jumps, the current has a short pulse. If this is not wanted, replace $\mathbf E_0$ by its smooth average over a very short time. Its size stays at most $\beta$. The momentum on the path stays above a positive value, so the motion depends continuously on the force, and the path and the final momentum change by less than $\delta$. The flow $\mathbf V=\mathbf E\times\mathbf B/B^2$ obeys $\mathbf E+\mathbf V\times\mathbf B=0$ and is uniform, so it keeps $\mathbf B$ uniform and constant. The fields need these values only near the particle. Elsewhere they may be different, within the bounds.
+\item \emph{The radius made exact.} Divide all lengths, times, momenta and energies by $1+3\delta$ and keep the sizes of the fields. The path then lies in a ball of radius 1, also with a smooth $\mathbf E_0$. To start with $p_0<1$, begin with $(1+3\delta)p_0$ before the division. Choose $\delta$ so small that this is below 1 and that the final energy is at least $(1-\varepsilon)K$.
+\item \emph{Rest mass.} For $m>0$ let the particle fly the same path with the same momentum at every point. The force that this needs is $v/c$ times the force for $m=0$, because the same change of momentum takes the longer time $\mathrm dl/v$. The magnetic force has this factor by itself. So the field $(v/c)\mathbf E_0$ in place of $\mathbf E_0$ is enough. At the end $W=\sqrt{p^2c^2+m^2c^4}-mc^2\ge pc-mc^2$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\noindent So a magnetized plasma is enough that moves as a whole and changes the direction of its motion in step with the particle. Its motion is prescribed here. We do not ask what forces drive it. For small rest energy and a small energy at the start such a plasma also comes as near to the limit for $E=cB$ as we like: let its field have a size $E'$ slightly below $cB$. By Proposition~\ref{prop:simple}, $K(\beta)/\beta$ does not rise, so $K(E'/cB)\ge(E'/cB)\,K(1)$.
+
+\subsection{The simple form}\label{sec:simpleform}
+
+\begin{proposition}\label{prop:simple}
+$K(\beta)$ does not fall and $K(\beta)/\beta$ does not rise when $\beta$ grows. For every $\beta>0$
+\begin{equation}
+  1+2\beta\;\le\;K(\beta)\;\le\;1.057\,(1+2\beta),\qquad\text{and}\qquad K(\beta)\le1.012\,(1+2\beta)\ \text{ for }\beta\le1 .
+  \label{eq:simpleproved}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Monotone.} By Theorems~\ref{thm:main} and~\ref{thm:reached}, $K(E/cB)\,qcBR$ is the least upper bound of the energies that a particle with $m=0$ and arbitrarily small energy at the start can reach. It cannot fall when $E$ grows at fixed $B$, nor when $B$ grows at fixed $E$. The first statement concerns $K$, the second one $K(\beta)/\beta=K\,qcBR/(qER)$.
+\item \emph{Lower bound: a simple field.} Let $A$ and $C$ be the ends of a diameter of the ball. Let $\mathbf B$ be uniform, and let $\mathbf E$ have the constant size $E$ and point to $C$ everywhere. Both are steady. Let the particle start at $A$, tangent to the sphere, with $p=qBR$, so that $\mathbf B$ bends it into the ball. By steps 5 and 6 of the last proof it can get there from any small energy, in a ball that is larger by the factor $1+2\delta$. As in step 8 there, this factor does not matter in the end. Let $r$ be the distance to $C$ and $\chi$ the angle between the flight and the direction to $C$.
+\item The potential energy is $qEr$, so $W+qEr$ is constant. The force of $\mathbf E$ has no torque about $C$, so $pr\sin\chi-\frac12qBr^2$ is constant. At $A$, where $r=2R$, it is zero. Hence
+\begin{equation}
+  \sin\chi=\frac{qBr}{2p}.
+  \label{eq:chi}
+\end{equation}
+At $A$ the magnetic force alone is twice the force that would keep $r$ constant, and $\mathbf E$ pulls to $C$ as well. So $r$ begins to fall. Then $p>qBR$ and $r<2R$, so $\sin\chi<1$, and $r$ falls to zero: the particle comes as near to $C$ as we like. (At $C$ itself the field has no direction, and the path ends there.)
+\item It stays in the ball. Let $\omega$ be the angle at $C$ between the directions to the particle and to $A$. By \eqref{eq:chi}, $|\mathrm d\omega/\mathrm dr|=\tan\chi/r=\bigl((2p/qB)^2-r^2\bigr)^{-1/2}\le(4R^2-r^2)^{-1/2}$. So $\omega\le\arccos(r/2R)$, that is $r\le2R\cos\omega$. This is the ball.
+\item On the way to $C$ the particle gains $2qER$. For $m=0$ its energy is then $qR(cB+2E)=(1+2\beta)qcBR$. By Theorem~\ref{thm:main} this is at most $K\,qcBR$ (let the energy at the start go to zero).
+\item \emph{Upper bounds, what is needed.} Put $S=0$ for $y>1/\beta$, and let $G=y\sin\psi$ be the solution of Lemma~\ref{lem:weight}, continued beyond $\psi_T$. There $y$ grows on, so $S=0$ and $G$ keeps the value $2/K$. Hence $G\le2/K$ for $0<\psi<\pi$. Let $g\ge0$ be continuous and piecewise smooth, with $g(0)=0$ and $g'\le S(g/\sin\psi)\sin\psi$. Where $g>G$, we have $g'\le G'$, because $S$ does not rise. So $g-G$ cannot grow from $0$, and $g\le G$ everywhere. This gives $K\,g(\psi)\le2$ for every such $g$ and every $\psi$ between $0$ and $\pi$.
+\item \emph{Upper bound by hand.} $S$ is concave, so $S(y)\ge(1-\beta y)/(1+\beta)$. With the right side in place of $S$, \eqref{eq:ode} is linear. With $\kappa=\beta/(1+\beta)$ its solution is
+\begin{equation*}
+  g=\frac{\kappa\sin\psi-\cos\psi+e^{-\kappa\psi}}{(1+\beta)(1+\kappa^2)} .
+\end{equation*}
+It has the value $\sin\psi/\beta$ at the angle $\psi_1\in(\pi/2,\pi)$ given by the next formula, so
+\begin{equation}
+  K(\beta)\le\frac{2\beta}{\sin\psi_1},\qquad \sin\psi_1+\kappa\cos\psi_1=\kappa\,e^{-\kappa\psi_1}.
+  \label{eq:hand}
+\end{equation}
+There is exactly one such angle. The function $\sin\psi+\kappa\cos\psi-\kappa e^{-\kappa\psi}$ is positive at $\pi/2$ and negative at $\pi$, and where it is zero its derivative is $(1+\kappa^2)\cos\psi<0$.
+Let $H=e^{-\kappa\psi_1}-\cos\psi_1$, so $\sin\psi_1=\kappa H$. Since $1+2\beta=(1+\kappa)/(1-\kappa)$, the ratio of the bound to $1+2\beta$ is $2/[(1+\kappa)H]$. We show that it grows with $\kappa$. Differentiating gives
+\begin{equation*}
+  (1+\kappa^2)\,\frac{\mathrm d}{\mathrm d\kappa}\bigl[(1+\kappa)H\bigr]=(1-\kappa)H-(1+\kappa)\,\psi_1e^{-\kappa\psi_1}.
+\end{equation*}
+Because $H\le e^{-\kappa\psi_1}+1$, this is negative if $(1-\kappa)e^{\kappa\psi}<(1+\kappa)\psi-(1-\kappa)$ at $\psi=\psi_1$. For $\psi>2$ this holds at $\kappa=0$. It stays true, because the derivatives of the two sides with respect to $\kappa$ are $e^{\kappa\psi}(\psi-1-\kappa\psi)\le e^{\psi-2}$ and $\psi+1$, and $e^{\psi-2}<\psi+1$ for $2\le\psi\le\pi$. And $\psi_1>2$, because $\sin\psi+\kappa\cos\psi-\kappa e^{-\kappa\psi}\ge0.90-0.42-0.24>0$ for $\pi/2\le\psi\le2$. So the largest ratios are those at $\beta=1$ and for $\beta\to\infty$. They are below 1.201 and 1.323.
+\item \emph{Upper bounds with a computer.} For the sharper numbers in \eqref{eq:simpleproved} we use a computer. It builds functions $g$ with the properties of step 6 piece by piece from elementary functions, for 598 values of $\beta$ from 0.005 to 1 and 189 values from 1 to 3000, with every operation rounded to the safe side (Appendix~\ref{app:certificate}). Step 1 covers the values between them. The result is $K\le1.012\,(1+2\beta)$ for $\beta\le1$ and $K\le1.057\,(1+2\beta)$ for $\beta\ge1$.\qedhere
+\end{enumerate}
+\end{proof}
+
+So for $m=0$ the limit is at most 1.2 percent above the energy that the simple field of step 2 gives if $E\le cB$, and at most 5.7 percent above it always. With a rest mass this field gives $W=\sqrt{(qcBR)^2+m^2c^4}-mc^2+2qER$.
+
+Without a magnetic field Theorem~\ref{thm:main} holds with every $B>0$. By Proposition~\ref{prop:simple} the best limit belongs to $B\to0$. It is $W(t_1)-W(t_0)\le K_\infty\,qER$ with $K_\infty=\lim K/\beta$. Numerical solution of \eqref{eq:ode} gives $K_\infty\approx2.1133$. For negligible rest energy this constant cannot be lowered either: fly the path of Theorem~\ref{thm:reached} for a small $B$ and the electric bound $E-cB$, but replace the magnetic force by that of the electric field $\mathbf v(t)\times\mathbf B$, uniform in space. The whole electric field is then at most $E$.
+
+\begin{corollary}[Small energy at the start]\label{cor:start}
+Let \ref{H1} to \ref{H3} hold. If $W(t_0)\le\frac34\,qcBR/(1+\beta)^2$, then $W(t_1)\le K(\beta)\,qcBR$. For $E\le cB$ it is enough that $W(t_0)\le\frac15\,qcBR$, or that $W(t_0)\le0.05\,W(t_1)$.
+\end{corollary}
+
+\begin{proof}
+We use units with $q=c=B=R=1$ and the notation of the proof of Theorem~\ref{thm:main}. Suppose that $W(L)>K$. Then the particle was never at rest, and $\psi>0$ on the whole path, because otherwise that proof gives $W(L)\le K$.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item Let $h(l)=\int_0^l\sin\psi\,\mathrm dl'$. By \eqref{eq:chord} and by \eqref{eq:weighted}, integrated from $l$ to $L$, $2-h(l)\ge\int_l^L\sin\psi\,\mathrm dl'\ge\frac2K\,W(L)-GW>2-GW$. So $h<GW$ at every point of the path.
+\item Look at the part of the path with $\psi\le\pi/2$. Since $S\le1/(1+\beta)$, we have $G\le(1-\cos\psi)/(1+\beta)\le\sin^2\psi/(1+\beta)$ there. So $h'=\sin\psi\ge\sqrt{(1+\beta)G}>\sqrt{(1+\beta)h/W}$. Together with $W'\le\beta$ this gives $(\sqrt h)'\ge(\sqrt{1+\beta}/\beta)\,(\sqrt W)'$. Let $W_*$ be the energy at the end of this part, where $\psi=\pi/2$ and $h<GW\le W_*/(1+\beta)$. Then $\sqrt{W_*}-\sqrt{W(0)}\le\beta\sqrt h/\sqrt{1+\beta}\le\beta\sqrt{W_*}/(1+\beta)$. So $W_*\le(1+\beta)^2\,W(0)$. If $\psi>\pi/2$ from the start, let $W_*=W(0)$.
+\item The rest of the path turns by at most $2\eta=\psi_T-\pi/2$. Let $\mathbf e$ be the direction of flight where half of this turning is done. Then $\mathbf n\cdot\mathbf e\ge\cos\eta$, so the rest is at most $2/\cos\eta$ long, and $W(L)\le(1+\beta)^2\,W(0)+2\beta/\cos\eta$. Let $x=2\beta/K=\sin\psi_T=\cos2\eta$. Then $1/\cos\eta=\sqrt{2/(1+x)}\le1+(1-x)/(2+2x)$. By Proposition~\ref{prop:simple}, $K-2\beta\ge1$ and $x\le2\beta/(1+2\beta)$. So
+\begin{equation*}
+  K-\frac{2\beta}{\cos\eta}\;\ge\;(K-2\beta)\Bigl(1-\frac x{2+2x}\Bigr)\;\ge\;1-\frac\beta{1+4\beta} .
+\end{equation*}
+The right side is more than $\frac34$, and for $\beta\le1$ it is at least $\frac45\ge\frac15(1+\beta)^2$. So under the first or the second condition $W(L)\le K$, a contradiction.
+\item Let $E\le cB$ and $W(t_0)\le0.05\,W(t_1)$. If $W(t_1)>K\,qcBR$, raise the bounds $B$ and $E$ by the same factor until $K\,qcBR$ lies just below $W(t_1)$. Now $W(t_0)<\frac15\,qcBR$, because $0.05\,K\le0.05\cdot3\cdot1.201<0.19$ by step 7 in the proof of Proposition~\ref{prop:simple}. So $W(t_1)\le K\,qcBR$ by the second condition, a contradiction.\qedhere
+\end{enumerate}
+\end{proof}
+
+So for $E\le cB$ the term $W(t_0)$ in \eqref{eq:main} matters only for particles that come with more than a fifth of $qcBR$ and whose path is at most $6R$ long. In the limit of small rest energy, and for each given energy at the start that is positive and at most $\frac15\,qcBR$, the limit $K\,qcBR$ cannot be lowered, by Theorem~\ref{thm:reached}. (The numbers $\frac34$, $\frac15$ and 0.05 are not the best ones.)
+
+\subsection{Steady fields, time, moving sources}\label{sec:further}
+
+\begin{theorem}[Steady fields]\label{thm:steady}
+Suppose in addition that the region is convex, and that everywhere in it $\mathbf E$ is continuous, does not depend on time, has no curl and obeys $|\mathbf E|\le E$. Here ``no curl'' means that the integral of $\mathbf E$ along every closed curve in the region is zero. (If both fields are steady, this follows from Faraday's law.) Then
+\begin{equation}
+  W(t_1)-W(t_0)\;\le\;qE\,|\mathbf x(t_1)-\mathbf x(t_0)|\;\le\;2qER .
+  \label{eq:steady}
+\end{equation}
+If the region contains two points at the distance $2R$, a uniform field along the line between them reaches $2qER$, for a particle that starts at rest at one of them, without magnetic field and drag.
+\end{theorem}
+
+\begin{proof}
+The magnetic force does no work, and $-\lambda\mathbf v$ only takes energy. So $W(t_1)-W(t_0)$ is at most $q$ times the integral of $\mathbf E$ along the path. The path and the straight line between its ends form a closed curve, and the line lies in the region, because this is convex. So the integral along the line is the same. It is at most $E$ times the length of the line.
+\end{proof}
+
+A steady magnetic field alone is not enough for \eqref{eq:steady}. In Theorem~\ref{thm:reached} the magnetic field is steady, and only the electric field changes with time. It is also not enough that the curl vanishes at almost every point. A field that has the size $E$ and the direction of flight at the points of the spiral of Theorem~\ref{thm:time}, and is zero elsewhere, is steady and differs from zero only on a curve. But for $m=0$ it brings the energy up to $\sqrt{1+\beta^2}\,qcBR$. And in a ring around a changing magnetic flux the electric field can be steady and smooth, with the curl zero at every point, and a particle gains energy at every turn.
+
+\begin{theorem}[Time]\label{thm:time}
+Under \ref{H2} and \ref{H3}, $W(t_1)-W(t_0)\le qEc\,(t_1-t_0)$ for $t_1\ge t_0$. For $m=0$ this is reached in a ball of radius $R$: from any small positive energy at the start until the energy is $\sqrt{1+\beta^2}\,qcBR$, and, with another field, until the gain is $2qER$.
+\end{theorem}
+
+\begin{proof}
+$W$ is absolutely continuous, and $\mathrm dW/\mathrm dt=q\mathbf E\cdot\mathbf v-\lambda v^2\le qEc$ at almost every time with $\mathbf p\ne0$. When $\mathbf p=0$, $W$ has its smallest value, so its derivative is zero where it exists. This proves the first part. (In the same way the gain is at most $qc\int E(t)\,\mathrm dt$ if the bound $E(t)$ on the electric field changes with time.) For the second part let $\mathbf B$ be uniform and constant, and let $\mathbf E$ be uniform in space, with the size $E$ and at each time with the direction in which the particle flies. In the units of the last section and with complex numbers for the plane, $W$ grows by $\beta$ per time and the direction $\theta$ by $1/W$, so $\theta=(\ln W)/\beta$ up to a constant. Then
+\begin{equation*}
+  \mathbf x=\int e^{i\theta}\,\mathrm dt=\int e^{(\beta+i)\theta}\,\mathrm d\theta=\frac{W e^{i\theta}}{\beta+i}.
+\end{equation*}
+This is a spiral about a fixed centre with the radius $W/\sqrt{1+\beta^2}$. The gain $2qER$ is reached on a diameter, with a uniform electric field along it and no magnetic field.
+\end{proof}
+
+\begin{corollary}[Moving source]\label{cor:moving}
+Let the region move with the constant speed $V<c$ relative to an observer, and let $\Gamma=(1-V^2/c^2)^{-1/2}$. Let \ref{H1} to \ref{H3} hold in the frame of the region, with the bounds $B'$, $E'$ and $R'$, and let $W_0'$ be the kinetic energy at the start there. Then the observer finds a total energy of at most
+\begin{equation}
+  \Gamma\Bigl(1+\frac Vc\Bigr)\bigl(mc^2+W_0'+K(E'/cB')\,qcB'R'\bigr).
+  \label{eq:moving}
+\end{equation}
+For $0<\varepsilon<1$ there are fields in a ball of radius $R'$, and a particle in it whose momentum at the start, in the frame of the region, is as small as we like, for which the observer finds a total energy of at least $1-\varepsilon$ times $\Gamma(1+V/c)\,K(E'/cB')\,qcB'R'$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} holds in the frame of the region. A particle with total energy $\mathcal E'$ and momentum $p'\le\mathcal E'/c$ there has at most the energy $\Gamma(\mathcal E'+Vp')$ for the observer. It has exactly this energy if it flies in the direction in which the region moves. For the second part take the fields of Theorem~\ref{thm:reached} in the frame of the region, and turn the whole picture so that the particle flies in this direction when it has its largest momentum $p'\ge(1-\varepsilon)K\,qB'R'$. Then use $\mathcal E'\ge p'c$.
+\end{proof}
+
+
+
+\section{Machines, natural sources and ordinary fields}\label{sec:data}
+
+We compare the law with the highest energies of protons or electrons in four machines and in 18 plasmas. This is a test of the numbers that go into it, not of the theorem. All shares in this section are estimates, because sizes, fields and speeds are known only roughly. A particle above the limit would mean, for example, that a region is larger, or its fields stronger, than we think, or that the particle brought its energy along. Figure~\ref{fig:shares} shows the result.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/figure_shares.pdf}
+\caption{Highest observed or inferred energy of protons or electrons, divided by the limit $K\,qcBR$ (filled marks), for machines and plasmas, each group in the order of the energy, which stands on the right. The rings are divided by $qcBR$, with the electric field left out, and the linear accelerator by $2.113\,qER$, with the magnetic field left out. Open marks: the energies of the plasmas divided by the estimate $qVBR$, where $V$ is the speed of the flow. For the plasmas we use the largest values of $V$, $B$ and $R$ in the ranges of \cite{Oka2025}, and $E=VB$. For each plasma the particle with the highest energy is shown that it accelerates or may accelerate. For Mercury these are electrons, because the protons of higher energy are disputed. The protons of solar flares and of mass ejections are the same ones, since it is not known which of the two accelerates them. The arrow stands for Cygnus~A, whose two marks lie far to the left of the scale.}
+\label{fig:shares}
+\end{figure}
+
+\subsection{Machines}\label{sec:machines}
+
+A flat convex ring of circumference $C$ has two points that are at least $C/\pi$ apart. The rings of these machines are close to convex. So we use $R=C/2\pi$, which is about the smallest value that is possible. For $B$ we use the field of the bending magnets \cite{PDG2024}. We leave out the electric field of the cavities and stronger fields of other magnets on the path. All these choices make the limit smaller and the share larger. The path is much longer than $6R$, so the energy at the start does not matter (Corollary~\ref{cor:hold}). The protons of the Tevatron reached 74 percent of the limit, those of the Large Hadron Collider 66 percent, and those of RHIC 40 percent. (For the Large Hadron Collider we use 8.09~T at 6.8~TeV, in proportion to the design values of 8.33~T and 7~TeV \cite{EvansBryant2008}.) The missing part is mainly the part of the ring that has no bending magnets. We do not use LEP, because the electric field of its cavities is important, nor HERA, because its field is listed only as a round number.
+
+At the other end of the law stands the linear accelerator. The one at Stanford, 3~km long \cite{Blumenfeld2007}, gave electrons 50~GeV \cite{PDG2024} with a gradient of about 20~MV/m in its sections \cite{Clendenin1989}. With this value for $E$, and if the magnetic field on the path can be neglected, the limit is about $2.113\,qER$, and the share is 79 percent. The gradient is an average, and the largest field is stronger, so the true share is smaller.
+
+\subsection{Plasmas in nature and in the laboratory}\label{sec:nature}
+
+Oka and others have collected the speed $V$ of the flow, the magnetic field $B$, the size and the highest energies of protons and electrons for 18 plasmas, from experiments with lasers to the radio galaxy Cygnus~A \cite{Oka2025}. (We use the arXiv version, 2412.00564.) The energies span more than ten powers of ten. We take their values, their size as $R$, and $E=VB$. The size is the half width of the structure, the radius of curvature of a shock, or the radius of the rotating plasma. A long structure has points that are farther apart than twice its half width, so for it our limit is too low.
+
+The field in this survey is often not the largest one. For most shocks it is the field in front of them, and for Jupiter, Saturn and the Crab pulsar that at the edge of the rotating plasma. Behind a strong shock the field is usually several times stronger, and near a planet or a star it is stronger, too. Where the particles enter these stronger fields, the true limits are higher than our estimates. For the radiation belt of the Earth the survey gives the field and the size of the tail of the magnetosphere, so there our estimate can be wrong in both directions.
+
+We leave out the protons of 800~MeV in the radiation belt of the Earth and of 300~MeV in that of Saturn. They are thought to come from the decay of neutrons that cosmic rays knock out of atoms near the planet \cite{Oka2025}, so the belts need not have accelerated them. With the values of the survey the belt of the Earth could not even hold them: with the largest ones their momentum is 1.2 times $qBR$, so their path is bent too little to stay in a region of this size. This only shows that the values of the tail do not fit the belt.
+
+\begin{enumerate}[label=(\alph*),nosep]
+\item No proton or electron in this list that these objects accelerate is above the estimated limit. With the largest values of $V$, $B$ and $R$ the highest share is that of the electrons in the Crab Nebula, 13 percent. Next come the electrons in the radiation belt of the Earth, with 1.2 percent. All others are below 0.5 percent. With the smallest values instead, the others stay below 10 percent. For the Crab Nebula the smallest field and the listed energy do not belong together. The survey infers this energy from the light, with a field of 30~nT behind the shock, and the law needs this field, too. The electric field stays $c$ times the field in front of the shock, which is about seven times weaker. Then the share is 4 percent. With 10~nT, the smallest value there, the same light needs 3.5~PeV, and the share rises to 21 percent.
+\item Several particles are above the estimate $qVBR$. Even with the largest values five of the 18 plasmas reach it or lie above it with the particles in our list: the electrons in the radiation belt of the Earth by a factor of 3.8, those in the magnetosphere of Mercury by 1.5, an experiment on reconnection by 1.3, and the magnetosphere of Jupiter and an experiment on shocks just reach it. (Protons of higher energy that were reported for Mercury are disputed \cite{Armstrong1975} and left out.) Four of these five stay below $2qVBR$, so even steady fields are not excluded there (Theorem~\ref{thm:steady}). Only the electrons in the belt of the Earth are above that, by a factor of 1.9. This does not prove that the fields there change with time, since the field near the planet is stronger than the listed one of the tail. That $qVBR$ is not a limit follows from Theorem~\ref{thm:reached}, not from these data. The data only show that the estimate, used in the way in which it is used, does not hold for every object.
+\end{enumerate}
+
+A small share in Figure~\ref{fig:shares} says little about the source, because the highest observed energy is often not the highest that exists, and because the limit is not sharp for slow particles.
+
+\subsection{The highest cosmic rays}\label{sec:highest}
+
+Two of the most energetic particles seen so far had about 320~EeV \cite{Bird1995} and 244~EeV \cite{TA2023}. By \eqref{eq:headline} their sources must have at least the products of field and radius in Table~\ref{tab:events}, by whatever mechanism their fields act, if the particle started there with at most 5 percent of this energy (Corollary~\ref{cor:start}), or if its path there was longer than $6R$ (Corollary~\ref{cor:hold}). The two columns for each nucleus belong to two bounds on the electric field. They hold for all weaker fields, too, because $K$ grows with $E/cB$. The energy lost on the way to us only raises these numbers. A source that moves towards us with a large Lorentz factor needs less, by Corollary~\ref{cor:moving}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Smallest product $BR$ in $\mu$G\,kpc that a source at rest needs for the energy of two observed particles, for a proton and for an iron nucleus that start with at most 5 percent of this energy. $B$ is the largest magnetic field on the path. Values are computed with the exact constants and then rounded down. The uncertainty of the energies, about 30 percent, is not included.}
+\label{tab:events}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{proton} & \multicolumn{2}{c}{iron}\\
+energy & $E\le0.01\,cB$ & $E\le cB$ & $E\le0.01\,cB$ & $E\le cB$\\
+\midrule
+244 EeV & 258 & 86 & 9.9 & 3.3\\
+320 EeV & 339 & 114 & 13.0 & 4.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two examples show how the law is used. It needs the largest field on the path, so for a shock we take the field behind it. In the hot spots of Cygnus~A this field is about 40~nT, the radius is up to $4.6\times10^{19}$~m, and in front of the shock the flow has up to $0.3\,c$ and a field of 10~nT \cite{Oka2025}. So $BR=596\ \mu$G\,kpc. If the electric field is nowhere larger than its value $VB$ in front of the shock, then $E=0.075\,cB$, and the limit is about 634~EeV times the charge number $Z$. The law allows both events there, even for protons. This is a statement about the source alone, not about the way to us. The shell of the supernova remnant SN~1006 has a radius of $2.7\times10^{17}$~m and a field of 20~nT or more \cite{Oka2025}. Let $B$ be the largest field at any time. We assume that the electric field is at most $V(t)B$, where $V(t)$ is the speed of the shell at that time, so faster gas inside the shell is neglected. With this assumption Theorem~\ref{thm:time} gives a gain of at most $qcB\int V\,\mathrm dt$. The integral is at most the radius, so the gain is at most $qcBR$. If this largest field is 20~nT, it is 1.62~EeV times $Z$, which is 42.1~EeV for iron. For a gain of 244~EeV an iron nucleus would need at least 115~nT.
+
+\subsection{Test particles in ordinary fields}\label{sec:particles}
+
+The best fields of Theorem~\ref{thm:reached} turn in step with the particle. What do fields give that do not know where the particle is? We followed 2000 particles in each of 200 fields. The particles have the rest energy $0.001\,qcBR$, start within $R/2$ of the centre of a ball of radius $R$ with the momentum $0.02\,qBR$ and random directions, and are followed until they leave the ball or for the time $10R/(\beta c)$. Here $B$ is the largest magnetic field for which a run is set up. We use the Boris method. The time step is one twentieth of $p/(qBc)$, but at most $0.01\,R/c$, and $10^{-5}R/c$ is added, so that it never vanishes. A step counts if its middle lies in the ball, and the last step is not cut at the end of the time. All four kinds of fields obey Faraday's law:
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \emph{Waves}: a uniform field, of random strength up to 0.7 of the largest field, and 24 transverse, circularly polarized waves with random directions, wavelengths $\lambda$ between $0.2R$ and $2R$ and amplitudes proportional to $\lambda^{1/3}$, each moving at the speed $\beta c$ with the electric field of a moving magnetic pattern. This is a simple model of acceleration by moving magnetic clouds.
+\item \emph{Stirred plasma}: a uniform constant $\mathbf B$ and $\mathbf E=-\nabla\Phi$ across it, where $\Phi$ is a sum of 24 moving waves with the same wavelengths and speeds, and with the same rule for the amplitudes of $\mathbf E$.
+\item \emph{Current sheet}: $\mathbf B$ turns round like $\tanh(z/0.05R)$, with a uniform steady electric field, as in steady reconnection.
+\item \emph{Growing field}: a uniform $\mathbf B$ that grows at a constant rate to ten times its value within the time $0.45R/(\beta c)$ and then stays constant, with the electric field that the growth induces.
+\end{enumerate}
+For the limit we use the largest $|\mathbf B|$ and the largest $|\mathbf E|$ that any particle met in the same run, each for itself, and $K$ at the ratio of the two. They are taken in the middle of every time step, so they are numerical values, not proven bounds. The strength of the fields in (1) and (2) is set with 4000 random places in a cube around the ball and random times up to $10R/c$, so the particles can meet stronger fields. The law allows all these fields, but most of them are not possible in an ideal plasma. In the waves $\mathbf E$ has a part along $\mathbf B$, and in the middle of the current sheet $\mathbf B$ vanishes, but $\mathbf E$ does not. In 21 of the 24 stirred plasmas with $\beta=1$, and in the growing fields with $\beta\ge0.3$, the particles met places with $E>cB$. Table~\ref{tab:particles} shows the best of all particles. Of all 400\,000 particles, 2.4 percent were still inside at the end, most of them in the stirred plasma.
+
+\begin{table}[ht]
+\centering\small
+\caption{Largest gain of energy of any test particle at any moment of its flight, in percent of the limit $K\,qcBR$, and in brackets the largest gain divided by $2qER$, which may come from another of the 24 fields. For both, $E$ is the largest electric field that any particle met in the same run. Here $\beta$ is the value for which the fields were set up. For waves and stirred plasma it is the best of 24 random fields with 2000 particles each. Such an extreme value depends on chance. With half the time step these largest values change by up to 12 percent of themselves, and those of single random fields by up to 54 percent. The last line shows one particle in the field of Theorem~\ref{thm:reached}, for comparison. There $E=\beta cB$, the largest value during the whole flight.}
+\label{tab:particles}
+\begin{tabular}{lcccc}
+\toprule
+$\beta$ & 0.03 & 0.1 & 0.3 & 1\\
+\midrule
+Waves & 4 (0.8) & 10 (0.6) & 19 (0.6) & 22 (0.5)\\
+Stirred plasma & 0.1 (0.02) & 0.4 (0.02) & 1 (0.03) & 53 (0.8)\\
+Current sheet & 4 (0.7) & 12 (0.7) & 28 (0.7) & 49 (0.7)\\
+Growing field & 5 (1.1) & 6 (0.5) & 8 (0.3) & 10 (0.2)\\
+\midrule
+Best field & 98 (17) & 98 (5.9) & 99 (2.6) & 99 (1.5)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No particle came above the limit. The best ones in the four ordinary fields reached between 0.1 and 53 percent of it. The current sheet serves as a test of the program. There the gain is $qE$ times the way along the electric field, which is at most $1.5R$ for a start within $R/2$ of the centre. This is 0.75 of $2qER$, and the simulation gives 0.74. In 199 of the 200 fields the gain stayed below $2qER$, although three of the four kinds of fields change with time. The exception is the field that grows slowly, where the gain was 1.1 times $2qER$. But no particle met the strongest electric field there, which is at the wall. Theorem~\ref{thm:steady} needs the largest $E$ in the whole region. With this $E$ the ratio is 0.87, and the gain is below $2qER$ in all 200 fields. So none of these ordinary fields gave more than steady fields of the same strength can give to a particle that starts anywhere in the ball. But this is not a limit for fields that change with time, as the last line of the table shows. Nor is $qcBR$ alone, because in the stirred plasma with $\beta=1$ the best particle gained 1.6 times $qcBR$. Both terms are needed. 
+
+The last line of Table~\ref{tab:particles} shows what is possible. Here one particle flies in the field of Theorem~\ref{thm:reached}, computed with time steps ten times finer. $\mathbf B$ is constant, $\mathbf E$ is the same at all places, and its size and direction are fixed beforehand as functions of time. The particle starts with $0.02\,qBR$, grows slowly for the time $490R/c$, longer than we followed any of the other particles, and gains 98 to 99 percent of the limit. We count the gain as long as the path so far fits into a ball of radius $R$. This ball may stand anywhere, since the fields are the same at all places. What is missing is mainly the energy at the start: the path is longer than $6R$, so the limit holds for the energy itself, not only for the gain. For $\beta=0.03$ this is 17 times $2qER$. But the field must keep step with the particle. As a control we let the clock of the field forget the small rest mass of the particle. Then the two fall out of step during the slow growth. For $\beta\le0.3$ the gain drops to between 3 and 9 percent of the limit. For $\beta=1$ it is still between 55 and 77 percent, partly because there the electric field alone can give $2qER$, which is 66 percent of the limit. A flight out of step depends on small changes, so these ranges come from three time steps. A second program with another method gives 3 to 5 percent and 65 percent. A gain of $qcBR$ needs at least the time $R/(\beta c)$ (Theorem~\ref{thm:time}). For small $\beta$ only the field that keeps step came near it in our examples.
+
+
+\section{What the law does not say}\label{sec:scope}
+
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{It is a limit, not a prediction.} The best fields turn in step with the particle. Section~\ref{sec:particles} shows how far four kinds of simple model fields stay below the limit. That a source passes the test does not show that it accelerates anything.
+\item \emph{It uses the largest fields.} $B$ and $E$ are bounds on the fields at all places that the particle visits. Elsewhere the fields may be stronger, except in the limits for steady fields, which need bounds in the whole region (Theorem~\ref{thm:steady}). If a small part of a source has a much stronger field than the rest, the law, used for the whole source, is weak. It can be used for the part alone, with the energy at which the particle enters as $W_0$.
+\item \emph{It counts from the start.} For particles that come from outside with a high energy, or that are made inside by the decay of others, it limits what the fields add. It limits their whole kinetic energy if their path in the region is longer than $6R$, or if they start with little energy (Corollaries~\ref{cor:hold} and~\ref{cor:start}). A particle that leaves a source and comes back, or passes through several sources, can gain again. Then the region is the set of all places that it visits, or the limits of all visits are added, and any gain in between.
+\item \emph{It is classical.} The particle is a point that moves under the Lorentz force and under forces against its motion. Other forces, such as gravity, can be included if their size is bounded (remark (d) after Theorem~\ref{thm:main}). Collisions with single particles, whose fields are very strong nearby, are left out.
+\item \emph{For the energy it is sharp only if the rest energy is small.} For particles whose rest energy is not small compared with $K\,qcBR$ the limit holds, but it is not the best one (remark (e) after Theorem~\ref{thm:main}). A slow particle of momentum $qBR$, for example, has much less energy than $qcBR$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Open Question 1.} What is the exact limit for a particle whose rest energy is not small compared with $K\,qcBR$? Remark (e) after Theorem~\ref{thm:main} gives a smaller constant, which need not be the best one.
+
+\noindent\textbf{Open Question 2.} How does the limit change if the time during which the source lives, or the rate at which its electric field may change, is given as well? For vanishing rest energy the gain can come as close to $qEct$ as we like, at least up to $\sqrt{1+\beta^2}\,qcBR$ or $2qER$, whichever is larger (Theorem~\ref{thm:time}), and for long times $K\,qcBR$ is approached. We do not know the best limit in between.
+
+\noindent\textbf{Open Question 3.} What fraction of the limit can fields reach that are produced by a plasma with many particles, without outside control?
+
+\appendix
+
+\section{Certified upper bounds for the constant}\label{app:certificate}
+
+This appendix completes step 8 in the proof of Proposition~\ref{prop:simple}. No solution of a differential equation is needed.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{What is needed.} By step 6 of that proof $K\,g(\psi)\le2$ for every $\psi$ between $0$ and $\pi$, if $g\ge0$ is continuous and piecewise smooth, $g(0)=0$, and $g'\le S(y)\sin\psi$ with $y=g/\sin\psi$. Here $S=0$ for $y>1/\beta$. For $0\le y\le1/\beta$, \eqref{eq:yS} gives $S+\beta\sqrt{S^2+y^2}=1$, that is
+\begin{equation*}
+  S(y)=\frac{1-\beta^2y^2}{1+\beta\sqrt{1+y^2-\beta^2y^2}} .
+\end{equation*}
+\item \emph{The cells.} The interval is cut at the angles $\psi_j$ with $\tan(\psi_j/2)=t_j=j/(20000-j)$ for $j=0,1,\dots,19800$. Then no sine has to be computed, because
+\begin{equation*}
+  \sin\psi_j=\frac{2t_j}{1+t_j^2},\qquad \cos\psi_j-\cos\psi_{j+1}=\frac{2\,(t_{j+1}-t_j)(t_{j+1}+t_j)}{(1+t_j^2)(1+t_{j+1}^2)} .
+\end{equation*}
+\item \emph{The function.} Begin with $g_0=0$. In the cell from $\psi_j$ to $\psi_{j+1}$ take $g=g_j+s_j(\cos\psi_j-\cos\psi)$ with a constant $s_j\ge0$. This is allowed if $s_j\le S(y)$ for all $y$ in the cell. Since $S\le1/(1+\beta)$ and $S$ does not rise, it is enough that $s_j\le S(Y_j)$ with
+\begin{equation*}
+  Y_j=\frac{g_j+(\cos\psi_j-\cos\psi_{j+1})/(1+\beta)}{\min(\sin\psi_j,\sin\psi_{j+1})}\quad(j\ge1),\qquad Y_0=\frac{t_1}{1+\beta} .
+\end{equation*}
+In the first cell $y=s_0\tan(\psi/2)$, which gives $Y_0$. The bound is $K\le2/g_{19800}$.
+\item \emph{Rounding.} The program uses only sums, differences, products, quotients and square roots of 64-bit numbers. By the standard IEEE 754, in its usual rounding mode and without overflow, each operation returns the 64-bit number nearest to the true result. (The program tests the mode and stops at an overflow.) So the true result lies between the two neighbours of the returned number. After every operation the program goes on with the neighbour on the safe side, so that $Y_j$ comes out too large, and $S(Y_j)$ and $g_{j+1}$ too small. (A number that is subtracted, or by which we divide, is rounded the other way.) (The rounded numbers $g_j$ are again values of such a function. Its $s_j$ is $g_{j+1}-g_j$ divided by the exact difference of the cosines. The rounding only makes it smaller, but not negative, because the program never lets $g$ fall.) The bound $2/g_{19800}$ is rounded up. The right side of the formula in step 6 is rounded down, and its reciprocal up. (The $t_j$ are the rounded quotients. The proof holds for any growing numbers $t_j$.)
+\item \emph{The values of $\beta$.} Up to 1 there are 598 values: 300 from 0.005 to 0.5 in equal ratios, 100 from 0.5 to 0.85 in equal steps, and 200 from 0.85 to 1 in equal steps, where 0.5 and 0.85 are counted once. From 1 on there are 189 values: 160 from 1 to 100 and 30 from 100 to 3000, both in equal ratios, where 100 is counted once.
+\item \emph{Between the values of $\beta$.} Let $\beta_1<\beta_2$ be neighbours with the certified bounds $K_1$ and $K_2$. For $\beta_1\le\beta\le\beta_2$ step 1 of the proof gives $K(\beta)\le K_2$ and $K(\beta)/\beta\le K_1/\beta_1$. So
+\begin{equation*}
+  \frac{1+2\beta}{K(\beta)}=\frac1{K(\beta)}+\frac{2\beta}{K(\beta)}\;\ge\;\frac1{K_2}+\frac{2\beta_1}{K_1} .
+\end{equation*}
+For $\beta\le0.005$ the first term is enough, with the bound at 0.005. For $\beta\ge3000$ the second term is enough, with the bound at 3000.
+\end{enumerate}
+So the ratio $K/(1+2\beta)$ is at most 1.01142 for $\beta\le1$ and at most 1.05696 for $\beta\ge1$. At all these values of $\beta$ the certified bound lies above the numerical solution of \eqref{eq:ode}, by at most 0.017 percent. As a control, the false choice $S=1$ for $y\le1/\beta$ would give the bound 2 at $\beta=1$. This is wrong, since $K\ge1+2\beta=3$ there.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Bird1995} D. J. Bird \emph{et al.}, Detection of a cosmic ray with measured energy well beyond the expected spectral cutoff due to cosmic microwave radiation, \emph{Astrophys. J.} \textbf{441}, 144 (1995). \href{https://doi.org/10.1086/175344}{doi:10.1086/175344}
+\bibitem{TA2023} Telescope Array Collaboration, An extremely energetic cosmic ray observed by a surface detector array, \emph{Science} \textbf{382}, 903 (2023). \href{https://doi.org/10.1126/science.abo5095}{doi:10.1126/science.abo5095}
+\bibitem{EvansBryant2008} L. Evans, P. Bryant (eds.), LHC Machine, \emph{J. Instrum.} \textbf{3}, S08001 (2008). \href{https://doi.org/10.1088/1748-0221/3/08/S08001}{doi:10.1088/1748-0221/3/08/S08001}
+\bibitem{Hillas1984} A. M. Hillas, The origin of ultra-high-energy cosmic rays, \emph{Annu. Rev. Astron. Astrophys.} \textbf{22}, 425 (1984). \href{https://doi.org/10.1146/annurev.aa.22.090184.002233}{doi:10.1146/annurev.aa.22.090184.002233}
+\bibitem{PtitsynaTroitsky2010} K. V. Ptitsyna, S. V. Troitsky, Physical conditions in potential accelerators of ultra-high-energy cosmic rays: updated Hillas plot and radiation-loss constraints, \emph{Phys. Usp.} \textbf{53}, 691 (2010). \href{https://doi.org/10.3367/UFNe.0180.201007c.0723}{doi:10.3367/UFNe.0180.201007c.0723}
+\bibitem{KoteraOlinto2011} K. Kotera, A. V. Olinto, The astrophysics of ultrahigh-energy cosmic rays, \emph{Annu. Rev. Astron. Astrophys.} \textbf{49}, 119 (2011). \href{https://doi.org/10.1146/annurev-astro-081710-102620}{doi:10.1146/annurev-astro-081710-102620}
+\bibitem{Oka2025} M. Oka, K. Makishima, T. Terasawa, Maximum energy of particles in plasmas, \emph{Astrophys. J.} \textbf{979}, 161 (2025). \href{https://doi.org/10.3847/1538-4357/ad9916}{doi:10.3847/1538-4357/ad9916}
+\bibitem{Aharonian2002} F. A. Aharonian, A. A. Belyanin, E. V. Derishev, V. V. Kocharovsky, Vl. V. Kocharovsky, Constraints on the extremely high-energy cosmic ray accelerators from classical electrodynamics, \emph{Phys. Rev. D} \textbf{66}, 023005 (2002). \href{https://doi.org/10.1103/PhysRevD.66.023005}{doi:10.1103/PhysRevD.66.023005}
+\bibitem{Medvedev2003} M. V. Medvedev, Constraint on electromagnetic acceleration of highest energy cosmic rays, \emph{Phys. Rev. E} \textbf{67}, 045401 (2003). \href{https://doi.org/10.1103/PhysRevE.67.045401}{doi:10.1103/PhysRevE.67.045401}
+\bibitem{Sullivan2008} J. M. Sullivan, Curves of finite total curvature, in \emph{Discrete Differential Geometry} (Birkh\"auser, Basel, 2008), p.~137. \href{https://doi.org/10.1007/978-3-7643-8621-4_7}{doi:\nolinkurl{10.1007/978-3-7643-8621-4_7}}
+\bibitem{Bell2025} A. R. Bell, J. H. Matthews, A. M. Taylor, G. Giacinti, Cosmic ray transport and acceleration with magnetic mirroring, \emph{Mon. Not. R. Astron. Soc.} \textbf{539}, 1236 (2025). \href{https://doi.org/10.1093/mnras/staf562}{doi:10.1093/mnras/staf562}
+\bibitem{LagageCesarsky1983} P. O. Lagage, C. J. Cesarsky, The maximum energy of cosmic rays accelerated by supernova shocks, \emph{Astron. Astrophys.} \textbf{125}, 249 (1983).
+\bibitem{Lovelace1976} R. V. E. Lovelace, Dynamo model of double radio sources, \emph{Nature} \textbf{262}, 649 (1976). \href{https://doi.org/10.1038/262649a0}{doi:10.1038/262649a0}
+\bibitem{BlandfordZnajek1977} R. D. Blandford, R. L. Znajek, Electromagnetic extraction of energy from Kerr black holes, \emph{Mon. Not. R. Astron. Soc.} \textbf{179}, 433 (1977). \href{https://doi.org/10.1093/mnras/179.3.433}{doi:10.1093/mnras/179.3.433}
+\bibitem{Bell2013} A. R. Bell, K. M. Schure, B. Reville, G. Giacinti, Cosmic-ray acceleration and escape from supernova remnants, \emph{Mon. Not. R. Astron. Soc.} \textbf{431}, 415 (2013). \href{https://doi.org/10.1093/mnras/stt179}{doi:10.1093/mnras/stt179}
+\bibitem{PDG2024} S. Navas \emph{et al.} (Particle Data Group), Review of particle physics, \emph{Phys. Rev. D} \textbf{110}, 030001 (2024), review ``High-energy collider parameters''. \href{https://doi.org/10.1103/PhysRevD.110.030001}{doi:10.1103/PhysRevD.110.030001}
+\bibitem{Blumenfeld2007} I. Blumenfeld \emph{et al.}, Energy doubling of 42 GeV electrons in a metre-scale plasma wakefield accelerator, \emph{Nature} \textbf{445}, 741 (2007). \href{https://doi.org/10.1038/nature05538}{doi:10.1038/nature05538}
+\bibitem{Clendenin1989} J. E. Clendenin, S. D. Ecklund, H. A. Hoag, The high-gradient S-band linac for initial acceleration of the SLC intense positron bunch, report SLAC-PUB-5049, Stanford Linear Accelerator Center (1989).
+\bibitem{Armstrong1975} T. P. Armstrong, S. M. Krimigis, L. J. Lanzerotti, A reinterpretation of the reported energetic particle fluxes in the vicinity of Mercury, \emph{J. Geophys. Res.} \textbf{80}, 4015 (1975). \href{https://doi.org/10.1029/JA080i028p04015}{doi:10.1029/JA080i028p04015}
+
+\end{thebibliography}
+
+\end{document}

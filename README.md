@@ -1,32 +1,44 @@
 # An Exact Law Caps the Energy That Electric and Magnetic Fields Can Give a Particle, from Lab to Cosmos
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/RDLLV.HDLPQ  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25610942  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25614197  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25610941
 
 ## Abstract
 
 Particles from space reach energies more than ten million times higher than protons in our largest machine, and their sources are not known. For forty years candidates have been judged by an estimate of Hillas: the orbit of the particle must fit into the source. We know of no proof, and the two forms in use differ by a factor of about 100 for young supernova remnants. We find the exact law. In a region of any shape and of diameter 2R let the magnetic field be at most B > 0 and the electric field at most E > 0, with any dependence on space and time. A particle whose charge has the size q can gain there at most the energy qR (cB + 2E), times a factor that follows from one ordinary differential equation and lies between 1 and 1.012 if E ≤ cB, and between 1 and 1.057 always. The same limit holds for the kinetic energy itself of a particle that has flown farther than 6R in the region without leaving it. The law covers every mechanism that acts through these fields, such as shocks, turbulence and reconnection, every rest mass, and any drag against the motion. In the limit of small rest energy no smaller limit holds for all regions of this size: fields that obey Maxwell's equations come as close as we like, and for E ≤ cB so do prescribed flows of an ideally conducting plasma. The synchrotron and the linear accelerator are its two ends. Steady smooth fields that obey Faraday's law in a whole convex region can give at most 2qER, or 2qVBR in an ideal plasma of speed V. Fields that change with time can give particles of small rest energy almost the full qcBR, however slow the plasma, given enough time. By our estimates four large machines reach at most 40 to 79 percent of the limit. In 18 plasmas, from laser experiments to a radio galaxy, the known energies of protons and electrons accelerated there stay below our estimates of it, while some exceed qVBR.
 
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_electromagnetic_energy_limit/tree/main/lean (the main theorems are checked with lake comparator and nanoda 0.4.32). All numbered results of the paper (Lemma 2.1, Theorems 2.2, 2.4, 2.7 and 2.8, Proposition 2.5 and Corollaries 2.3, 2.6 and 2.9) and Remark (e) after Theorem 2.2 are proved in Lean, with no step of this paper and no result of the literature assumed. They are stated as 18 theorems and use only Lean's three standard axioms. The conditions are those of the paper: a particle with a charge of size q > 0 and a rest mass m ≥ 0 moves under the Lorentz force and any drag against its motion and stays in a region of diameter 2R, its position and momentum are absolutely continuous, and the fields at its place are at most B > 0 and E > 0 in size at almost every time. The factors 1.012 and 1.057 of Proposition 2.5 are proved inside Lean, without the computation of Appendix A. In Theorem 2.4 the momentum of a particle without drag comes as close as we like to K(β) q B R, and its energy as close to K(β) q c B R in the limit of small rest energy. In Theorem 2.7 the electric field is steady, continuous and at most E in size everywhere in a convex region, and its integral along every closed curve is zero. Not formalized: that this integral is zero for steady fields that obey Faraday's law, the form 2qVBR of this limit for an ideal plasma of speed V, that a plasma comes as close to the limit for E = cB (Lean has E < cB, as in Theorem 2.4), Remarks (a) to (d) after Theorem 2.2 and the numerical example in Remark (e), that S is concave (Section 2.2), the bounds by hand 1.201 and 1.323 in the proof of Proposition 2.5, the computation of Appendix A, the energy of the simple field with a rest mass and the limit for B = 0 with the number 2.1133 after Proposition 2.5, the remarks after Theorem 2.7, the remark on a changing bound of the electric field in the proof of Theorem 2.8, the values of K in Table 1, and all estimates for machines and plasmas, the data on particles and the simulations (Sections 1, 3 and 4), among them the 40 to 79 percent and the 18 plasmas of the abstract.
+
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_electromagnetic_energy_limit/
+
 ## Contents
 
-- `paper/electromagnetic_energy_limit_v1.pdf`: the paper (v1, 18 pages).
-- `paper/electromagnetic_energy_limit_v1.tex`: its LaTeX source.
+- `paper/electromagnetic_energy_limit_v2.pdf`: the paper (v2, 18 pages).
+- `paper/electromagnetic_energy_limit_v2.tex`: its LaTeX source.
 - `paper/figures/figure_law.pdf, paper/figures/figure_shares.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 19:35:20 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 19:35 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_electromagnetic_energy_limit/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_electromagnetic_energy_limit/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 19:35:20 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-24 19:35 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

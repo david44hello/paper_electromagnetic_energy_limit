@@ -1,0 +1,31 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HillasLimit.slope_of_angle",
+    "HillasLimit.lemma_2_1",
+    "HillasLimit.remark_e_weight",
+    "HillasLimit.theorem_2_2",
+    "HillasLimit.remark_e",
+    "HillasLimit.remark_e_from_start",
+    "HillasLimit.corollary_2_3",
+    "HillasLimit.corollary_2_6",
+    "HillasLimit.remark_e_smaller",
+    "HillasLimit.theorem_2_4",
+    "HillasLimit.proposition_2_5",
+    "HillasLimit.theorem_2_7",
+    "HillasLimit.theorem_2_7_reached",
+    "HillasLimit.theorem_2_8",
+    "HillasLimit.theorem_2_8_spiral",
+    "HillasLimit.theorem_2_8_diameter",
+    "HillasLimit.corollary_2_9",
+    "HillasLimit.corollary_2_9_reached"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

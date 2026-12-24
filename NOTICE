@@ -1,0 +1,9 @@
+Copyright (C) Dave Goel 2026--now.
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+lean/HillasLimit/Proofs/Calculus.lean contains six theorems from Tau Ceti
+(https://github.com/TauCetiProject/TauCeti), file
+TauCeti/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean,
+some of them shortened. Copyright (c) 2026 The Tau Ceti contributors. Licensed
+under the Apache License, Version 2.0. The notice stands in the file.

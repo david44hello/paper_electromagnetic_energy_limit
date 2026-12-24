@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 19:35:21 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `aff543073998e902eaf0ef842db8bc427602f908aa6547009e52f6e3ef3668d7`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 19:35:20 UTC** (signed by DigiCert, serial `0xE0E5DC00D640E0952EE2DE7248E070EF`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 19:35 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981470 at 2026-12-24 20:16:43 UTC** (block hash `00000000000000000000b3b3175543d8655742925e6085bceb2328e300a29e13`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `aff543073998e902eaf0ef842db8bc427602f908aa6547009e52f6e3ef3668d7`) at **`2026-12-24 19:35:20 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `electromagnetic_energy_limit_v1.pdf.tsr` certifies `electromagnetic_energy_limit_v1.pdf` (SHA-256 `050b50dbd3d7e792364a735bd7d8abe7dd02741c23f9a2a92f42f9cdf994063e`) at **`2026-12-24 19:35:20 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `aff543073998e902eaf0ef842db8bc427602f908aa6547009e52f6e3ef3668d7`) — **Pending Bitcoin confirmation — submitted 2026-12-24 19:35 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `electromagnetic_energy_limit_v1.pdf.ots` certifies `electromagnetic_energy_limit_v1.pdf` (SHA-256 `050b50dbd3d7e792364a735bd7d8abe7dd02741c23f9a2a92f42f9cdf994063e`) — **Pending Bitcoin confirmation — submitted 2026-12-24 19:35 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `aff543073998e902eaf0ef842db8bc427602f908aa6547009e52f6e3ef3668d7`) — **Confirmed in Bitcoin block #981470 at `2026-12-24 20:16:43 UTC`** (block `00000000000000000000b3b3175543d8655742925e6085bceb2328e300a29e13`).
+- **OpenTimestamps (`.ots`):** `electromagnetic_energy_limit_v1.pdf.ots` certifies `electromagnetic_energy_limit_v1.pdf` (SHA-256 `050b50dbd3d7e792364a735bd7d8abe7dd02741c23f9a2a92f42f9cdf994063e`) — **Confirmed in Bitcoin block #981470 at `2026-12-24 20:16:43 UTC`** (block `00000000000000000000b3b3175543d8655742925e6085bceb2328e300a29e13`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25610942
